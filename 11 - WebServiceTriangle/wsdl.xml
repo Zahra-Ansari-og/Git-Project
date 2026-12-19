@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions xmlns:tns="http://example.com/triangle.wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="TriangleService" targetNamespace="http://example.com/triangle.wsdl">
+	
+    
+	<wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"/>
+	
+
+    
+	<wsdl:types>
+		
+       
+		<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://example.com/triangle.wsdl" elementFormDefault="qualified">
+			
+       
+			<xsd:element name="CalculateTrianglePerimeter">
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="lat1" type="xsd:float"/>
+						<xsd:element name="lon1" type="xsd:float"/>
+						<xsd:element name="lat2" type="xsd:float"/>
+						<xsd:element name="lon2" type="xsd:float"/>
+						<xsd:element name="lat3" type="xsd:float"/>
+						<xsd:element name="lon3" type="xsd:float"/>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+			<xsd:element name="CalculateTrianglePerimeterResponse">
+				<xsd:complexType>
+					<xsd:all>
+						<xsd:element name="AB" type="xsd:float"/>
+						<xsd:element name="BC" type="xsd:float"/>
+						<xsd:element name="CA" type="xsd:float"/>
+						<xsd:element name="perimeter" type="xsd:float"/>
+					</xsd:all>
+				</xsd:complexType>
+			</xsd:element>
+		</xsd:schema>
+		
+    
+	</wsdl:types>
+	
+
+
+	<wsdl:message name="CalculateTrianglePerimeterInput">
+		<wsdl:part name="parameters" element="tns:CalculateTrianglePerimeter"/>
+	</wsdl:message>
+	<wsdl:message name="CalculateTrianglePerimeterOutput">
+		<wsdl:part name="parameters" element="tns:CalculateTrianglePerimeterResponse"/>
+	</wsdl:message>
+	<wsdl:portType name="TriangleServicePortType">
+		<wsdl:operation name="CalculateTrianglePerimeter">
+			<wsdl:input message="tns:CalculateTrianglePerimeterInput"/>
+			<wsdl:output message="tns:CalculateTrianglePerimeterOutput"/>
+		</wsdl:operation>
+	</wsdl:portType>
+	<wsdl:binding name="TriangleServiceBinding" type="tns:TriangleServicePortType">
+		<soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+		<wsdl:operation name="CalculateTrianglePerimeter">
+			<soap:operation soapAction="http://127.0.0.1:8000/CalculateTrianglePerimeter" style="document"/>
+			<wsdl:input>
+				<soap:body use="literal"/>
+			</wsdl:input>
+			<wsdl:output>
+				<soap:body use="literal"/>
+			</wsdl:output>
+		</wsdl:operation>
+	</wsdl:binding>
+	<wsdl:service name="TriangleServiceService">
+		<wsdl:documentation></wsdl:documentation>
+		<wsdl:port name="TriangleService" binding="tns:TriangleServiceBinding">
+			<soap:address location="http://127.0.0.1:8000/"/>
+		</wsdl:port>
+	</wsdl:service>
+</wsdl:definitions>
